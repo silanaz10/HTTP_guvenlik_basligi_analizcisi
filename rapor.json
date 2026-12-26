@@ -1,0 +1,42 @@
+{
+  "hedef_url": "http://127.0.0.1:8000/sadece-csp",
+  "son_url": "http://127.0.0.1:8000/sadece-csp",
+  "yönlendirmeler": [],
+  "http_durum_kodu": 200,
+  "tarama_zamanı": "2026-12-26T16:49:18+00:00",
+  "özet": {
+    "MEDIUM": 1,
+    "LOW": 1,
+    "INFO": 1
+  },
+  "eksik_başlıklar": [
+    "X-Frame-Options",
+    "Strict-Transport-Security"
+  ],
+  "bulgular": [
+    {
+      "başlık": "Content-Security-Policy",
+      "değer": "default-src 'self'; object-src 'none'; frame-ancestors 'none'",
+      "durum": "uygun",
+      "severity": "INFO",
+      "açıklama": "Script kaynakları kısıtlanmış.",
+      "öneri": "İşlem gerekmiyor; politikayı uygulama değiştikçe gözden geçirin."
+    },
+    {
+      "başlık": "X-Frame-Options",
+      "değer": null,
+      "durum": "eksik",
+      "severity": "LOW",
+      "açıklama": "Başlık geçerli değil ama CSP frame-ancestors modern tarayıcılarda clickjacking koruması sağlıyor.",
+      "öneri": "Eski tarayıcılar için X-Frame-Options: DENY veya SAMEORIGIN ekleyin."
+    },
+    {
+      "başlık": "Strict-Transport-Security",
+      "değer": null,
+      "durum": "eksik",
+      "severity": "MEDIUM",
+      "açıklama": "Sayfa HTTP üzerinden sunuluyor; trafik şifresiz ve tarayıcı HTTP'den gelen HSTS başlığını yok sayar.",
+      "öneri": "Önce HTTPS'e geçip HTTP'yi HTTPS'e yönlendirin, sonra HSTS başlığını HTTPS yanıtına ekleyin."
+    }
+  ]
+}
